@@ -7,6 +7,29 @@
 <title>Jiří Kreiner — Portfolio</title>
 
 <style>
+  .lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.95);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  cursor: zoom-out;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
 * {
   box-sizing: border-box;
   margin: 0;
@@ -247,6 +270,23 @@ preview.innerHTML = shuffle(allImages)
     `<img src="images/${file}" alt="Portfolio preview">`
   ).join("");
 </script>
+<div class="lightbox" id="lightbox">
+  <img id="lightbox-img" src="" alt="">
+</div>
+  <script>
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
 
+document.addEventListener("click", function(e) {
+  if (e.target.tagName === "IMG" && !e.target.closest(".lightbox")) {
+    lightboxImg.src = e.target.src;
+    lightbox.classList.add("active");
+  }
+});
+
+lightbox.addEventListener("click", function() {
+  lightbox.classList.remove("active");
+});
+</script>
 </body>
 </html>
