@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONTACT</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #000;
+      color: #fff;
+      font-family: 'Silkscreen', monospace;
+    }
+
+    .layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+    }
+
+    /* LEFT NAVIGATION */
+
+    nav {
+      border-right: 1px solid #fff;
+      padding: 110px 35px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #888;
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #fff;
+    }
+
+    nav a.active::before {
+      content: "> ";
+    }
+
+    /* MAIN CONTENT */
+
+    main {
+      padding: 80px 5vw;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 65px);
+      margin: 0 0 45px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid white;
+      max-width: 650px;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 680px) minmax(180px, 1fr);
+      gap: 60px;
+      max-width: 1200px;
+    }
+
+    .intro {
+      color: #ccc;
+      font-size: 12px;
+      line-height: 2;
+      margin-bottom: 35px;
+    }
+
+    /* FORM */
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    label {
+      font-size: 12px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: transparent;
+      border: 1px solid white;
+      color: white;
+      padding: 16px;
+      font-family: monospace;
+      font-size: 15px;
+      outline: none;
+      border-radius: 0;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #999;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #777;
+    }
+
+    button {
+      background: transparent;
+      color: white;
+      border: 1px solid white;
+      padding: 17px 25px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    button:hover {
+      background: white;
+      color: black;
+    }
+
+    /* INSTAGRAM */
+
+    .social {
+      border-left: 1px solid white;
+      padding: 10px 0 10px 50px;
+    }
+
+    .social h2 {
+      font-size: 17px;
+      margin: 0 0 35px;
+    }
+
+    .social a {
+      color: white;
+      font-size: 13px;
+      text-decoration: none;
+      border-bottom: 1px solid white;
+      padding-bottom: 5px;
+    }
+
+    .social a:hover {
+      opacity: .6;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 750px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        border-right: none;
+        border-bottom: 1px solid white;
+        padding: 25px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 15px 25px;
+      }
+
+      nav a {
+        font-size: 10px;
+      }
+
+      main {
+        padding: 40px 25px;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .social {
+        border-left: none;
+        border-top: 1px solid white;
+        padding: 30px 0;
+      }
+
+      h1 {
+        font-size: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="index.html#design">DESIGN</a>
+    <a href="index.html#flash-tattoo">FLASH TATTOO</a>
+    <a href="contact.html" class="active">CONTACT</a>
+  </nav>
+
+  <main>
+
+    <h1>CONTACT</h1>
+
+    <div class="content">
+
+      <section>
+        <div class="intro">
+          GET IN TOUCH.<br>
+          FOR TATTOO BOOKINGS, COLLABORATIONS<br>
+          OR JUST A NICE MESSAGE.
+        </div>
+
+        <form action="https://formspree.io/f/TVUJ_ID" method="POST">
+
+          <div>
+            <label for="name">NAME *</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your name..."
+              required>
+          </div>
+
+          <div>
+            <label for="email">EMAIL *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="your@email.com"
+              required>
+          </div>
+
+          <div>
+            <label for="message">MESSAGE *</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Your message..."
+              required></textarea>
+          </div>
+
+          <button type="submit">
+            SEND MESSAGE →
+          </button>
+
+        </form>
+      </section>
+
+      <aside class="social">
+        <h2>FOLLOW ME</h2>
+
+        <a
+          href="https://www.instagram.com/TVUJ_INSTAGRAM/"
+          target="_blank"
+          rel="noopener noreferrer">
+          INSTAGRAM ↗
+        </a>
+      </aside>
+
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>
